@@ -1,0 +1,8 @@
+gradio
+pymupdf
+reportlab
+python-dotenv
+langchain-openai
+requests
+sounddevice
+scipy
