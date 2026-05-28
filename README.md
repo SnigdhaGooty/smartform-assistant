@@ -206,7 +206,3 @@ python -m tests.debug_responses        # Debug empty assistant responses
 | Voice not transcribed | Check microphone permissions; confirm language matches recording |
 | PDF missing fields | Ensure field IDs in `pdf_filler.py` match `templates.json` and coordinates are correct |
 | Form not in dropdown | Confirm the form ID exists in `forms/templates.json` |
-
-## License
-
-No license file is included in this repository. Add one if you plan to distribute or open-source the project.
