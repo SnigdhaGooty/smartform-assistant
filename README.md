@@ -1,16 +1,16 @@
 # SmartForm Assistant
 
-A conversational assistant that helps users fill Indian government forms in their own languageùvia text or voiceùand downloads a completed PDF at the end. No human agent is required; an AI guides the user one question at a time.
+A conversational assistant that helps users fill Indian government forms in their own language -- via text or voice -- and downloads a completed PDF at the end. No human agent is required; an AI guides the user one question at a time.
 
 ## Features
 
-- **Conversational form filling** ù Step-by-step chat driven by an LLM (Sarvam AI `sarvam-m`)
-- **Multilingual support** ù English, Hindi, Punjabi, Telugu, Kannada, Tamil, and Malayalam
-- **Voice input** ù Record answers with the microphone; audio is transcribed via Sarvam Speech-to-Text (`saarika:v2.5`)
-- **Smart validation** ù Rule-based checks (Aadhaar, mobile, PIN, dates, etc.) plus LLM extraction and transliteration to English for PDF output
-- **Live preview** ù Progress bar and field summary as you answer
-- **PDF export** ù Filled forms saved under `outputs/`
-- **Session storage** ù Completed submissions stored in SQLite (`smartform.db`)
+- **Conversational form filling** -- Step-by-step chat driven by an LLM (Sarvam AI `sarvam-m`)
+- **Multilingual support** -- English, Hindi, Punjabi, Telugu, Kannada, Tamil, and Malayalam
+- **Voice input** -- Record answers with the microphone; audio is transcribed via Sarvam Speech-to-Text (`saarika:v2.5`)
+- **Smart validation** -- Rule-based checks (Aadhaar, mobile, PIN, dates, etc.) plus LLM extraction and transliteration to English for PDF output
+- **Live preview** -- Progress bar and field summary as you answer
+- **PDF export** -- Filled forms saved under `outputs/`
+- **Session storage** -- Completed submissions stored in SQLite (`smartform.db`)
 
 ## Supported forms
 
@@ -70,7 +70,7 @@ Form definitions and field questions live in [`forms/templates.json`](forms/temp
 
    `langchain-openai` pulls in `langchain-core` as a dependency.
 
-4. **Configure environment variables** ù Copy `.env.example` to `.env` and set your Sarvam API key:
+4. **Configure environment variables** -- Copy `.env.example` to `.env` and set your Sarvam API key:
 
    ```bash
    # Windows
@@ -95,38 +95,38 @@ Gradio will start a local web server and print a URL (typically `http://127.0.0.
 ### Usage flow
 
 1. Choose a **government form** and your preferred **language**.
-2. Click **Start Filling ?**.
+2. Click **Start Filling**.
 3. Answer each question by **typing** or **speaking** (microphone).
 4. Watch the **preview panel** for progress and entered values.
 5. When all fields are complete, click **Download Filled Form (PDF)**.
 6. Use **Fill Another Form** to start over.
 
-You can ask to update a field mid-session (e.g. ùupdate my mobile numberù or ùchange my nameù).
+You can ask to update a field mid-session (e.g. "update my mobile number" or "change my name").
 
 ## Project structure
 
 ```
 SmartForm/
-??? main.py                 # Gradio UI and app entry point
-??? requirements.txt
-??? .env.example            # Environment variable template (committed)
-??? .env                    # API keys (copy from .env.example; not in repo)
-??? smartform.db            # SQLite DB (created on first run)
-??? agent/
-?   ??? chains.py           # SmartFormAgent: chat, validation, extraction
-?   ??? prompts.py          # LangChain prompt templates
-?   ??? memory.py           # Conversation history
-??? forms/
-?   ??? templates.json      # Form definitions and field questions
-?   ??? form_loader.py      # Load forms from JSON
-?   ??? pdf_filler.py       # Write answers onto PDF templates
-?   ??? blank/              # Blank PDF templates
-??? services/
-?   ??? sarvam.py           # Sarvam speech-to-text API
-??? db/
-?   ??? storage.py          # SQLite init and save/load
-??? tests/                  # Manual integration and API test scripts
-??? outputs/                # Generated filled PDFs
+  main.py                 # Gradio UI and app entry point
+  requirements.txt
+  .env.example            # Environment variable template (committed)
+  .env                    # API keys (copy from .env.example; not in repo)
+  smartform.db            # SQLite DB (created on first run)
+  agent/
+    chains.py             # SmartFormAgent: chat, validation, extraction
+    prompts.py            # LangChain prompt templates
+    memory.py             # Conversation history
+  forms/
+    templates.json        # Form definitions and field questions
+    form_loader.py        # Load forms from JSON
+    pdf_filler.py         # Write answers onto PDF templates
+    blank/                # Blank PDF templates
+  services/
+    sarvam.py             # Sarvam speech-to-text API
+  db/
+    storage.py            # SQLite init and save/load
+  tests/                  # Manual integration and API test scripts
+  outputs/                # Generated filled PDFs
 ```
 
 ## How it works
@@ -144,11 +144,11 @@ flowchart LR
     PDF --> Out[outputs/]
 ```
 
-1. **Start** ù `SmartFormAgent` loads the selected form template and asks the first question in the chosen language.
-2. **Input** ù Text goes straight to the agent; audio is transcribed first via `services/sarvam.py`.
-3. **Processing** ù The agent extracts the answer, transliterates Indic script to English where needed, validates (LLM + strict rules), and advances to the next field.
-4. **Conversation** ù The LLM generates acknowledgements and the next question in the userùs language.
-5. **Complete** ù Data is saved to SQLite and the user can download a PDF with values overlaid on the blank template.
+1. **Start** -- `SmartFormAgent` loads the selected form template and asks the first question in the chosen language.
+2. **Input** -- Text goes straight to the agent; audio is transcribed first via `services/sarvam.py`.
+3. **Processing** -- The agent extracts the answer, transliterates Indic script to English where needed, validates (LLM + strict rules), and advances to the next field.
+4. **Conversation** -- The LLM generates acknowledgements and the next question in the user's language.
+5. **Complete** -- Data is saved to SQLite and the user can download a PDF with values overlaid on the blank template.
 
 ## Configuration
 
@@ -163,7 +163,7 @@ The LLM is configured in [`agent/chains.py`](agent/chains.py) with model `sarvam
 1. Add a blank PDF under `forms/blank/`.
 2. Add an entry to [`forms/templates.json`](forms/templates.json) with `form_name`, `description`, `pdf_path`, and a `fields` array (`id`, `label`, `question`).
 3. Map field IDs to PDF coordinates in [`forms/pdf_filler.py`](forms/pdf_filler.py) (`field_coordinates` dict).
-4. Restart the appùthe new form appears in the dropdown.
+4. Restart the app -- the new form appears in the dropdown.
 
 Utility scripts in `forms/` (`create_sample_form.py`, `find_coordinates.py`, `pdf_generator.py`) can help generate templates and locate field positions.
 
